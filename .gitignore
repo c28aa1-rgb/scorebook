@@ -4,3 +4,5 @@ worker/.wrangler/
 *.log
 firebase-debug.log
 .firebase/
+# Cloudflare Pages upload zips (made for a manual deploy, not source)
+dalton-scorebook-*.zip
