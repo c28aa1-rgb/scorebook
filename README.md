@@ -28,6 +28,8 @@ working on that device.
   (it counts toward fouling out and team fouls) that goes straight to *2 shots · who shoots?*; under NFHS rules the
   player is ejected (Rules → *Ejected at flagrants*, 0 = never; scrimmages default to 0). The opponent's pad has
   FLAG too.
+- **Quick picks** (*Assist?*, *Rebound?*, *who shoots?*) show each player's jersey number with their initials under
+  it (initials only for a player with no number yet).
 - **Free throws after a foul:** after any personal foul the strip above the pad guides the free throws.
   In the bonus it asks straight away *who shoots?* (tap the jersey in the strip, the player card, or their
   number in the opponent column); before the bonus it first asks *Fouled on a shot? / Their shooting foul?*

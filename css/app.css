@@ -1281,3 +1281,11 @@ html.player [data-x="#new"], html.player [data-a="startScheduled"] { display: no
 .gr-miss { height: 2.6rem; margin-top: 0.3rem; align-items: center; }
 .gr-miss span { padding: 0 0.6rem; font-size: 0.8rem; color: var(--ink2); white-space: nowrap; }
 .warn-t { color: var(--out); }
+/* Prompt-strip player chips: number with initials under it, tall enough to hit easily */
+.qk.pl { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; height: 3rem; min-width: 3.1rem; padding: 0 0.35rem; line-height: 1; }
+.qk.pl b { font-size: 1.2rem; }
+.qk.pl small { font-family: var(--f-body); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink2); margin-top: 0.12rem; }
+.qk.pl:active small { color: #fff; }
+.pad-head.ask .qk { height: 3rem; }
+.pad-head.ask { gap: 0.35rem; }
+.pad-head.ask .lbl { flex: 0 1 auto; min-width: 0; }

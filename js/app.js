@@ -73,6 +73,13 @@
     if (p.num) return p.num;
     return ((p.first || '').charAt(0) + (p.last || '').charAt(0)).toUpperCase() || '–';
   }
+  // A quick-pick chip in the pad's prompt strip (assist, rebound, free-throw shooter): the jersey number with
+  // the initials under it, so the right player is easy to spot. A player with no number shows the initials only.
+  function qkPlayer(id, action) {
+    var p = player(id) || {}, ini = ((p.first || '').charAt(0) + (p.last || '').charAt(0)).toUpperCase();
+    return '<button class="qk pl" data-a="' + action + '" data-x="' + id + '" title="' + esc(pTag(p)) + '"><b>' + esc(jerseyOf(p)) + '</b>' +
+      (p.num && ini ? '<small>' + esc(ini) + '</small>' : '') + '</button>';
+  }
   // "#12 Sam K.", or just "Sam K." with no number yet.
   function pTag(p) { return p ? (p.num ? '#' + p.num + ' ' : '') + shortName(p) : ''; }
   // Stats can label players by jersey number (the default) or initials; remembered on this device.
@@ -1564,9 +1571,9 @@
     }
     if (ui.prompt && ui.prompt.k === 'ftWho') {
       var pw = ui.prompt, hw = ['<div class="pad-head ask"><span class="lbl">' + (pw.tm === 'us' ? '' : esc(g.opponent) + ' ') +
-        (pw.flag ? 'flagrant, 2 shots · who shoots?' : pw.bonus ? 'Bonus · who shoots?' : 'Who shoots?') + '</span>'];
+        (pw.flag ? 'Flagrant · who shoots?' : pw.bonus ? 'Bonus · who shoots?' : 'Who shoots?') + '</span>'];
       if (pw.tm === 'us') g.onCourt.filter(Boolean).forEach(function (id) {
-        hw.push('<button class="qk" data-a="ftWho" data-x="' + id + '">' + esc(jerseyOf(player(id) || {})) + '</button>');
+        hw.push(qkPlayer(id, 'ftWho'));
       });
       else {
         // Their numbers are the chips in their column: tap the shooter there.
@@ -1598,8 +1605,7 @@
       var list = pr.k === 'ast' ? others : g.onCourt.filter(function (id) { return id; });
       var h = ['<div class="pad-head ask"><span class="lbl">' + label + '</span>'];
       list.forEach(function (id) {
-        var p = player(id) || {};
-        h.push('<button class="qk" data-a="promptPick" data-x="' + id + '">' + esc(jerseyOf(p)) + '</button>');
+        h.push(qkPlayer(id, 'promptPick'));
       });
       if (pr.k === 'reb' || pr.k === 'dreb') h.push('<button class="qk" data-a="promptPick" data-x="them" style="font-family:var(--f-body);font-size:.8rem">Theirs</button>');
       h.push('<button class="qk no" data-a="promptSkip">' + (pr.k === 'ast' ? 'No assist' : 'Skip') + '</button></div>');
