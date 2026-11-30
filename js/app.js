@@ -1571,7 +1571,7 @@
     }
     if (ui.prompt && ui.prompt.k === 'ftWho') {
       var pw = ui.prompt, hw = ['<div class="pad-head ask"><span class="lbl">' + (pw.tm === 'us' ? '' : esc(g.opponent) + ' ') +
-        (pw.flag ? 'Flagrant · who shoots?' : pw.bonus ? 'Bonus · who shoots?' : 'Who shoots?') + '</span>'];
+        (pw.flag ? 'Who shoots?' : pw.bonus ? 'Bonus · who shoots?' : 'Who shoots?') + '</span>'];
       if (pw.tm === 'us') g.onCourt.filter(Boolean).forEach(function (id) {
         hw.push(qkPlayer(id, 'ftWho'));
       });
